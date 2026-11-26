@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/postList.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/3.6.95/css/materialdesignicons.css">
+
+    <title>게시물 목록</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        .actions button {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="top-bar">
+    <img src="/images/donga.png" alt="Donga Icon" class="icon">
+    <nav>
+        <div class="nav-links">
+            <a href="/search"><i class="fa fa-search"></i></a>
+            <a href="/">Home</a>
+            <a href="/guide">Guide</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+</div>
+<div class ="loginck-bar">
+    <!-- 로그인 상태 표시 -->
+    <% if (user) { %>
+        <p>안녕하세요, <%= user.Name %>님!</p>
+    <% } else { %>
+        <p>로그인되지 않았습니다.</p>
+    <% } %>
+    <input 
+        type="text" 
+        name="q" 
+        placeholder="Search" 
+        style="padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px;"
+    ><a href="/post/edit/<%= post.Id %>">
+    <button>돋보기 버튼</button>
+</div>
+    <!-- 새 게시물 작성 버튼 -->
+    <div class="option-bar">
+        <a href="/post/new">게시물 작성</a>
+        <select>
+            <option><button>정렬</button></option>
+        </select>
+    </div>
+<div class="group-one"><!--여기를 회색배경으로-->
+    <table>
+    <tbody>
+         <% if (post.length > 0) { %>
+                <% post.forEach((p, index) => { %>
+                    <tr>
+                        <td><a href="/post/detail/<%= post.Id %>"><%= p.Title %></a></td><!--게시물 상세 페이지-->
+                        <td><%= p.Author %></td>
+                        <td>작성일자 <%=p.Created %></td>
+                        <td>조회수 <%=p.Views||'0'</td>
+                        <td>여기에 즐겨찾기 별추가이미지 필요, </td>
+                    </tr>
+                <% }); %>
+        <% } else { %>
+                <tr>
+                    <td colspan="6">게시물이 없습니다.</td>
+                </tr>
+            <% } %>
+    </tbody>
+    </table>
+</div>
+<div class="group-one-two">
+    <div>공지사항</div>
+    <table>
+        <tbody><!--공지사항-->
+            <% if (post.length > 0) { %>
+                <%=p.context||no %>
+        <% } else { %>
+                <tr>
+                    <td colspan="6">텅.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+        
+        
+</body>
+</html>

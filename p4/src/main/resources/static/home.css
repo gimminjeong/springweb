@@ -1,0 +1,326 @@
+/* 기본 스타일 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+/* 상단 바 스타일 */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #2c3e50;
+    padding: 10px 20px;
+    color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.top-bar .icon {
+    width: 40px;
+    height: 40px;
+}
+
+.top-bar .nav-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;  /* 세로 중앙 정렬 추가 */
+}
+
+.top-bar .nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1em;
+}
+
+.top-bar .nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* 검색창 스타일 */
+.top-bar .nav-links input[type="text"] {
+    padding: 8px 12px;
+    border-radius: 7px; /* 둥근 모서리 */
+    border: 1px solid #ccc;
+    font-size: 1em;
+    width: 300px; /* 너비 조정 */
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.top-bar .nav-links input[type="text"]:focus {
+    border-color: #3498db; /* 포커스 시 파란색 테두리 */
+}
+
+/* 검색 아이콘 스타일 */
+.top-bar .nav-links i {
+    font-size: 1.5em;
+    color: #fff;
+    cursor: pointer;
+}
+
+.top-bar .nav-links i:hover {
+    color: #3498db; /* 아이콘 호버 시 색상 변화 */
+}
+
+
+/* 메인 레이아웃 */
+.main-container {
+    display: flex;
+    flex: 1;
+    background: #f9f9f9;
+}
+/* 메인 컨텐츠 스타일 */
+main.content {
+    flex: 1;
+    padding: 20px;
+}
+
+main.content h1 {
+    font-size: 1.8em;
+    color: #34495e;
+    margin-bottom: 15px;
+}
+
+main.content form {
+    margin-top: 20px;
+}
+
+main.content input[type="text"] {
+    padding: 8px;
+    font-size: 1em;
+    margin-right: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+main.content button {
+    padding: 8px 15px;
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+main.content button:hover {
+    background-color: #2980b9;
+}
+.welcome-container {
+    justify-content: center; /* 가로 중앙 정렬 */
+    align-items: center; /* 세로 중앙 정렬 */
+    flex: 1; /* 추가로, 영역을 최대한 채우도록 설정 */
+    background-color: transparent; /* 기존 배경과 조화롭게 */
+}
+
+/* 환영 메시지 스타일 */
+.welcome-message {
+    text-align: center;
+    align-items: center;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.7); /* 약간 투명한 흰색 */
+    color: #333; /* 어두운 텍스트 */
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 은은한 그림자 */
+    backdrop-filter: blur(5px); /* 투명 배경을 더욱 부드럽게 */
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.welcome-message h1 {
+    font-size: 2em;
+    font-weight: 600;
+}
+
+.welcome-message h1 span {
+    font-weight: bold;
+    color: #007BFF; /* 강조된 파란색 */
+}
+
+/* 새 Repo 생성 input과 버튼 높이 맞춤 */
+main.content form {
+    display: flex; /* 가로 정렬 */
+    align-items: center; /* 세로 정렬 */
+    margin-top: 20px;
+    gap: 10px; /* 간격 추가 */
+}
+
+main.content input[type="text"] {
+    
+    padding: 8px;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    height: 40px; /* 버튼과 동일한 높이 */
+    flex: 1; /* 너비를 유연하게 */
+}
+
+main.content button {
+    padding: 0 15px;
+    background-color: #34dbb4;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    height: 40px; /* input과 동일한 높이 */
+    font-size: 1em;
+}
+
+main.content button:hover {
+    background-color: #2980b9;
+}
+
+/* 새 패널 스타일 */
+/* 게시물 영역 스타일 */
+.post {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.6); /* 약간 투명한 흰색 */
+    color: #333;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    max-height: 70vh; /* 최대 높이 지정 (스크롤 가능) */
+    overflow-y: auto; /* 스크롤 활성화 */
+}
+
+/* 제목 스타일 */
+.post h2 {
+    font-size: 1.5em;
+    color: #2c3e50;
+    margin-bottom: 20px; /* 제목 아래 간격 */
+}
+
+/* 게시물 내용 영역 - flexbox로 수정 */
+.rss-container {
+    display: flex;
+    flex-wrap: wrap; /* 카드들이 여러 줄로 배치되도록 설정 */
+    gap: 15px; /* 카드 간 간격 */
+    /* justify-content: space-between; 카드들이 공간을 고르게 차지하도록 설정 */
+}
+
+/* RSS 카드 스타일 */
+.rss-card {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%; /* 기본적으로 가로 100% */
+    max-width: 300px; /* 최대 너비를 설정하여 카드의 크기를 제한 */
+    box-sizing: border-box;
+}
+
+/* 카드 호버 효과 */
+.rss-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 카드 제목 스타일 */
+.rss-card h3 {
+    font-size: 1.2em;
+    color: #528eff;
+    margin-bottom: 5px;
+}
+
+/* 카드 설명 스타일 */
+.rss-card p {
+    font-size: 0.9em;
+    color: #555;
+}
+
+.rss-card a {
+    text-decoration: none; /* 밑줄 제거 */
+    font-size: 20px;
+    font-weight: bold;
+    color: black;
+}
+
+/*user profile card*/
+.card {
+    border-radius: 8px;
+    -webkit-box-shadow: 0 1px 20px 0 rgba(69,90,100,0.08);
+    box-shadow: 0 1px 20px 0 rgba(69,90,100,0.08);
+}
+
+.user-card-full .user-profile {
+    border-radius: 5px 0 0 5px;
+}
+
+.bg-c-lite-green {
+    background: linear-gradient(45deg, #528eff, #45ff8c, #ffffff);
+}
+
+.user-profile {
+    padding: 20px 0;
+}
+
+.card-block {
+    padding: 1.25rem;
+}
+
+.m-b-25 {
+    margin-bottom: 25px;
+}
+
+.img-radius {
+    border-radius: 5px;
+}
+
+h6 {
+    font-size: 16px;
+}
+
+.text-muted {
+    color: #919aa3 !important;
+}
+
+.f-w-600 {
+    font-weight: 600;
+}
+
+.m-t-40 {
+    margin-top: 20px;
+}
+
+.social-link li {
+    display: inline-block;
+}
+
+.social-link li a {
+    font-size: 20px;
+    margin-right: 10px;
+    transition: all 0.3s ease-in-out;
+}
+.padding{
+    margin-top: 10%;
+}
+#description{
+    color: #007BFF;
+    font-weight: bold;
+}
+.text-muted{
+    margin: 5px;
+}
+.text-muted-a{
+    font-weight: bold;
+    font-size: 15px;
+}
+.box{
+    box-sizing: border-box;
+
+position: absolute;
+width: 81px;
+height: 31px;
+
+border-radius: 5px;
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<style>
+body {background: yellow;}
+#hl{font-weight:bold; color:blue;}
+table, th, td{border :1px solid yellow;}
+</style>
+<meta charset="UTF-8">
+<title>Answer</title>
+</head>
+<body>
+저는 <span th:text="${age}" id="hl">0</span>세 <span th:text="${gender}" id="hl">OO</span>학생입니다.<br><p>
+<table border="1">
+<tr>
+<td>관심있는 국내 여행지는 다음과 같습니다.
+<tr th:each="a:${arr}">
+<td th:text="${a}" id="hl">
+</table>
+<br>
+저의 수치는<br>
+코딩실력: <span th:text="${good}" id="hl">0</span><br>
+노력: <span th:text="${score}" id="hl">0</span><br>
+건강: <span th:text="${bb}" id="hl">0</span><br>
+<p>
+<span th:text="${comment}">o</span>
+</body>
+</html>
